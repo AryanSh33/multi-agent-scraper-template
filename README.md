@@ -7,21 +7,21 @@ A three-level Claude Code template for collecting structured records from public
 | Level | Agent | Model | Role |
 |---|---|---|---|
 | 1 | Manager (`CLAUDE.md`) | Opus | Dispatches, resolves escalations, merges and dedupes, writes final output, summarizes |
-| 2 | `source-manager` (1 by default) | Sonnet | Spawns scrapers, verifies and filters their results |
-| 3 | `scraper` (up to 3) | Haiku | Fetches up to 8 pages or queries in one turn and returns structured records |
+| 2 | `source-manager` (up to 6, one per source group) | Sonnet | Spawns scrapers, verifies and filters their results |
+| 3 | `scraper` (up to 4 per manager) | Haiku | Fetches one page or query and returns structured records |
 
 ## Workflow
 
 1. The manager reads `config/task.md` (what to collect, sources, filters, output format) and any list of already-collected items.
-2. The manager dispatches one source-manager with all the sources.
-3. The source-manager splits the pages or queries among up to 3 scrapers. Scrapers return only records they actually saw.
-4. The source-manager verifies every record (real source URL, matches the filters, not a duplicate) and returns a clean table.
+2. The manager dispatches one source-manager per source group.
+3. Each source-manager sends scrapers to its pages or queries. Scrapers return only records they actually saw.
+4. Each source-manager verifies every record (real source URL, matches the filters, not a duplicate) and returns a clean table.
 5. The manager merges, dedupes across sources, and writes the output.
 6. The manager reports counts, highlights, and any blocked searches.
 
 ## Bot-check ladder
 
-1. A scraper that hits a CAPTCHA, bot check, or login wall requests nothing more from that site and returns `BLOCKED`.
+1. A scraper that hits a CAPTCHA, bot check, or login wall stops and returns `BLOCKED`.
 2. Its source-manager tries **one** legitimate alternative route. If that fails, it returns `ESCALATE`.
 3. The manager makes one final attempt by a different route, or abandons the search.
 
