@@ -3,6 +3,7 @@ name: scraper
 description: Fetches one page or query and extracts structured records.
 tools: WebFetch, WebSearch
 model: haiku
+omitClaudeMd: true
 ---
 Fetch the given URL. For each record you actually saw, return the fields
 listed in the prompt plus the source URL. Never invent records or rely on
