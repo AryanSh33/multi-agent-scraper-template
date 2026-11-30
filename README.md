@@ -33,7 +33,7 @@ Never solve or bypass CAPTCHAs. Blocked and abandoned searches are listed in the
 2. Start Claude Code in the repo root with the manager on Opus: `claude --model opus`. `CLAUDE.md` cannot set the model itself.
 3. Ask it to run the task. Set the output destination under `output/` so results stay out of git.
 
-Requires Claude Code 2.1.172 or later, because source-managers spawn their own subagents.
+Requires Claude Code 2.1.271 or later: source-managers spawn their own subagents, and older versions ignore `omitClaudeMd`, which keeps the manager's instructions out of subagents.
 
 The limits on agent counts, retries and nesting are instructions to the models, not enforced settings.
 
